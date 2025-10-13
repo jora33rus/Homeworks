@@ -1,12 +1,13 @@
 package org.example.homework3;
 
-
 import org.example.homework3.enums.EngineType;
 import org.example.homework3.enums.FuelType;
+import org.example.homework3.enums.TransportType;
 
 public final class Bicycle extends Transport {
     private final int gears;
     private final String bicycleType;
+    private final TransportType type = TransportType.BICYCLE;
 
     public Bicycle(String model, int year, int gears, String bicycleType) {
         super(model, year, new Engine(EngineType.NONE, 40, FuelType.FOOD));
@@ -27,9 +28,9 @@ public final class Bicycle extends Transport {
 
     @Override
     public String getInfo() {
-        return String.format("Велосипед %s (%d г.)\n" +
+        return String.format("%s %s (%d г.)\n" +
                         "   Тип: %s, Передачи: %d\n" +
                         "   Двигатель: %s",
-                model, year, bicycleType, gears, engine.getInfo());
+                type.getDescription(), model, year, bicycleType, gears, engine.getInfo());
     }
 }

@@ -1,7 +1,6 @@
 package org.example.homework3;
 
-
-public abstract sealed class Transport
+public abstract sealed class Transport implements Homework3.Transport
         permits ElectricScooter, Airplane, Bicycle, Car {
 
     protected final String model;
@@ -20,25 +19,17 @@ public abstract sealed class Transport
     public abstract void stop();
     public abstract String getInfo();
 
+    @Override
     public void accelerate(double speed) {
         double maxSpeed = engine.getSpeed();
         this.currentSpeed = Math.min(speed, maxSpeed);
         System.out.printf("%s разгоняется до %.1f км/ч\n", model, currentSpeed);
     }
 
+    @Override
     public void brake() {
         this.currentSpeed = 0;
         System.out.printf("%s остановился\n", model);
     }
 
-    public double getSpeed() {
-        return engine.getSpeed();
-    }
-
-
-    public String getModel() { return model; }
-
-    public int getYear() { return year; }
-    public Engine getEngine() { return engine; }
-    public double getCurrentSpeed() { return currentSpeed; }
 }

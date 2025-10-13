@@ -1,9 +1,11 @@
 package org.example.homework3;
 
+import org.example.homework3.enums.TransportType;
 
 public final class ElectricScooter extends Transport {
     private final double batteryCapacity;
     private final int maxRange;
+    private final TransportType type = TransportType.ELECTROSCUTER;
 
     public ElectricScooter(String model, int year, Engine engine, double batteryCapacity, int maxRange) {
         super(model, year, engine);
@@ -13,25 +15,22 @@ public final class ElectricScooter extends Transport {
 
     @Override
     public void start() {
-        System.out.printf("Электросамокат %s включен", model);
+        System.out.printf("Электросамокат %s включен\n", model);
     }
 
     @Override
     public void stop() {
         brake();
-        System.out.printf("Электросамокат %s выключен", model);
+        System.out.printf("Электросамокат %s выключен\n", model);
     }
 
     @Override
     public String getInfo() {
-        return String.format("Электросамокат %s (%d г.)" +
-                        "   Двигатель: %s" +
+        return String.format("%s %s (%d г.)\n" +
+                        "   Двигатель: %s\n" +
                         "   Батарея: %.1f А·ч, Запас хода: %d км",
-                model, year, engine.getInfo(), batteryCapacity, maxRange);
+                type.getDescription(), model, year, engine.getInfo(), batteryCapacity, maxRange);
     }
 
-
-    public double getBatteryCapacity() { return batteryCapacity; }
-    public int getMaxRange() { return maxRange; }
 
 }

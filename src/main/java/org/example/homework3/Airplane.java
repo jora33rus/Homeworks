@@ -1,9 +1,11 @@
 package org.example.homework3;
 
+import org.example.homework3.enums.TransportType;
 
 public final class Airplane extends Transport {
     private final double wingspan;
     private final double maxAltitude;
+    private final TransportType type = TransportType.PLAIN;
 
     public Airplane(String model, int year, Engine engine, double wingspan, double maxAltitude) {
         super(model, year, engine);
@@ -24,9 +26,9 @@ public final class Airplane extends Transport {
 
     @Override
     public String getInfo() {
-        return String.format("Самолет %s (%d г.)\n" +
+        return String.format("%s %s (%d г.)\n" +
                         "   Двигатель: %s\n" +
                         "   Размах крыльев: %.1f м, Макс. высота: %.0f м",
-                model, year, engine.getInfo(), wingspan, maxAltitude);
+                type.getDescription(), model, year, engine.getInfo(), wingspan, maxAltitude);
     }
 }

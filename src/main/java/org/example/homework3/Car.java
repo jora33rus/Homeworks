@@ -1,8 +1,11 @@
 package org.example.homework3;
 
+import org.example.homework3.enums.TransportType;
+
 public final class Car extends Transport {
     private final int doors;
     private final String driveType;
+    private final TransportType type = TransportType.CAR;
 
     public Car(String model, int year, Engine engine, int doors, String driveType) {
         super(model, year, engine);
@@ -23,11 +26,9 @@ public final class Car extends Transport {
 
     @Override
     public String getInfo() {
-        return String.format("Автомобиль %s (%d г.)\n" +
+        return String.format("%s %s (%d г.)\n" +
                         "   Двигатель: %s\n" +
                         "   Двери: %d, Привод: %s",
-                model, year, engine.getInfo(), doors, driveType);
+                type.getDescription(), model, year, engine.getInfo(), doors, driveType);
     }
-
-
 }
