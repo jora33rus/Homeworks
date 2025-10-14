@@ -13,8 +13,7 @@ public class Homework3 {
 
 
     public static void main(String[] args) {
-        // Создаем транспорт
-        transports.put("car1", new Car("Toyota Camry", 2022,
+        transports.put("car1", new Car("Lada Vesta", 2022,
                 new Engine(EngineType.INTERNAL_COMBUSTION, 220, FuelType.PETROL), 4, "передний"));
         transports.put("bicycle1", new Bicycle("Аист", 2023, 21, "деревенский"));
         transports.put("airplane1", new Airplane("Добролет", 2020,
