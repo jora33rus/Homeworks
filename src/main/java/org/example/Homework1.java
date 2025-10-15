@@ -1,93 +1,40 @@
 package org.example;
 
+import org.example.Homework4.ArrayAnalyzer;
+import org.example.Homework4.ArrayGenerator;
+import org.example.Homework4.InputService;
+
 import java.util.Arrays;
 import java.util.Scanner;
 
 public class Homework1 {
 
-    //Вариант 1 - Работа с массивом
-
     public static void main(String[] args) {
-        //Ввод данных
-        Scanner scanner = new Scanner(System.in);
+        try (Scanner scanner = new Scanner(System.in)) {
 
-        System.out.println("Введите минимальную границу генерации чисел в массиве: ");
-        int minPoint = scanner.nextInt();
+            // 1. Ввод данных
+            InputService input = new InputService(scanner);
+            int min = input.readMinPoint();
+            int max = input.readMaxPoint(min);
+            int length = input.readArrayLength();
 
-        if (minPoint < 0) {
-            System.out.println("Минимальное значение не должно быть отрицательным");
-        } else {
-            System.out.println("Введите максимальную границу генерации чисел в массиве:");
-            int maxPoint = scanner.nextInt();
+            // 2. Генерация массива
+            ArrayGenerator generator = new ArrayGenerator();
+            int[] rawArray = generator.generateArray(max, length);
 
-            if (maxPoint < minPoint || maxPoint < 0) {
-                System.out.println("Максимальная граница должна быть больше 0 и больше минимальной");
+            // 3. Анализ
+            ArrayAnalyzer analyzer = new ArrayAnalyzer(rawArray);
 
-            } else {
-                System.out.println("Введите длину массива: ");
-                int arrayLength = scanner.nextInt();
+            // 4. Вывод результатов
+            System.out.println("Полученный массив: " + Arrays.toString(analyzer.getOriginalArray()));
+            System.out.println("Максимальное значение: " + analyzer.findMax());
+            System.out.println("Минимальное значение: " + analyzer.findMin());
+            System.out.println("Среднее значение: " + analyzer.calculateAverage());
+            System.out.println("Сортировка по возрастанию: " + Arrays.toString(analyzer.sortAscending()));
+            System.out.println("Сортировка по убыванию: " + Arrays.toString(analyzer.sortDescending()));
 
-                if (arrayLength <= 0) {
-                    System.out.println("Длинна массива должна быть должно быть больше 0");
-                } else {
-                    scanner.close();
-
-                    int[] array = new int[arrayLength];
-
-                    //Задание 1. Массив из 5 рандомных чисел
-                    for (int i = 0; i < array.length; i++) {
-                        array[i] = (int) (Math.random() * maxPoint);
-                    }
-                    System.out.println("Полученный массив: " + Arrays.toString(array));
-
-
-                    //Задание 2. Вывод максимального значения
-                    int max = array[0];
-                    for (int i = 1; i < array.length; i++) {
-                        if (array[i] > max) {
-                            max = array[i];
-                        }
-                    }
-                    System.out.println("Максимальное значение в массиве: " + max);
-
-
-                    //Задание 3. Вывод минимального значения
-                    int min = array[0];
-                    for (int i = 1; i < array.length; i++) {
-                        if (array[i] < min) {
-                            min = array[i];
-                        }
-                    }
-                    System.out.println("Минимальное значение в массиве: " + min);
-
-
-                    //Задание 4. Вывод среднего значения
-                    int sum = 0;
-                    for (int i = 0; i < array.length; i++) {
-                        sum += array[i];
-                    }
-                    System.out.println("Сумма элементов в массиве " + sum);
-                    double srednee = (double) sum / array.length;
-                    System.out.println("Среднее значение: " + srednee);
-
-
-                    //Задание 5. сортировка массива по возрастанию
-                    Arrays.sort(array);
-                    System.out.println("Сортировка по возрастанию: " + Arrays.toString(array));
-
-
-                    //Задание 6. сортировка массива по убыванию
-                    Arrays.sort(array);
-
-                    for (int i = 0; i < array.length / 2; i++) {
-                        int tekushii = array[i];
-                        array[i] = array[array.length - 1 - i];
-                        array[array.length - 1 - i] = tekushii;
-                    }
-
-                    System.out.println("Сортировка по убыванию: " + Arrays.toString(array));
-                }
-            }
+        } catch (IllegalArgumentException e) {
+            System.err.println("Ошибка: " + e.getMessage());
         }
     }
 }
